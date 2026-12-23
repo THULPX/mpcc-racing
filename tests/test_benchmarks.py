@@ -19,12 +19,28 @@ class PublishedResults(unittest.TestCase):
         self.assertEqual(len(decks), 1)
         with zipfile.ZipFile(decks[0]) as z:
             self.assertIsNone(z.testzip())
-            for i in range(1, 9):
-                slide = ET.fromstring(z.read(f"ppt/slides/slide{i}.xml"))
-                if i in (1, 4, 6):
-                    self.assertEqual(len(slide.findall(".//{*}cxnSp")), 3)
-                if i in (3, 5, 7, 8):
-                    self.assertTrue(slide.findall(".//{*}tbl"))
+            presentation = ET.fromstring(z.read("ppt/presentation.xml"))
+            relations = ET.fromstring(z.read("ppt/_rels/presentation.xml.rels"))
+            targets = {rel.attrib["Id"]: rel.attrib["Target"] for rel in relations}
+            ns = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+            slides = []
+            for ref in presentation.findall("./{*}sldIdLst/{*}sldId"):
+                target = targets[ref.attrib[f"{{{ns}}}id"]]
+                package_path = target.lstrip("/") if target.startswith("/") else "ppt/" + target
+                slides.append(ET.fromstring(z.read(package_path)))
+            self.assertEqual(len(slides), 10)
+            for index in (1, 6):
+                architecture = slides[index - 1]
+                self.assertGreaterEqual(len(architecture.findall(".//{*}cxnSp")), 5)
+                boundaries = [
+                    n for n in architecture.findall(".//{*}cNvPr")
+                    if n.get("name", "").startswith("系统边界 ")
+                ]
+                self.assertEqual(len(boundaries), 3)
+            for index in (3, 5, 8, 10):
+                self.assertTrue(slides[index - 1].findall(".//{*}tbl"))
+            self.assertEqual(len(slides[8].findall(".//{*}chart")), 2)
+
 
     def test_results(self):
         rows = read()

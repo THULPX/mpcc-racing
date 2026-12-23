@@ -4,7 +4,7 @@
 
 **原有 9 圈平均用时缩短 7.31%，没有越界**。原 9 圈首轮调权有 9 个越界步，预瞄版降至 0。预瞄版平均横向误差均方根从固定权重的 0.185 米增至 0.255 米。
 
-[演示文稿](ppt/CV-C1_MPCC.pptx)　[原版与首轮](docs/baseline.md)　[逐次记录](benchmarks/v2/runs.csv)　[结果汇总](benchmarks/v2/summary.csv)　[依赖来源](sources.md)
+[演示文稿](ppt/mpcc-racing.pptx)　[原版与首轮](docs/baseline.md)　[逐次记录](benchmarks/v2/runs.csv)　[结果汇总](benchmarks/v2/summary.csv)　[依赖来源](sources.md)
 
 ## 方法
 
