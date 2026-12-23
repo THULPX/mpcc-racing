@@ -28,7 +28,7 @@ class PublishedResults(unittest.TestCase):
                 target = targets[ref.attrib[f"{{{ns}}}id"]]
                 package_path = target.lstrip("/") if target.startswith("/") else "ppt/" + target
                 slides.append(ET.fromstring(z.read(package_path)))
-            self.assertEqual(len(slides), 10)
+            self.assertEqual(len(slides), 13)
             for index in (1, 6):
                 architecture = slides[index - 1]
                 self.assertGreaterEqual(len(architecture.findall(".//{*}cxnSp")), 5)
@@ -40,6 +40,21 @@ class PublishedResults(unittest.TestCase):
             for index in (3, 5, 8, 10):
                 self.assertTrue(slides[index - 1].findall(".//{*}tbl"))
             self.assertEqual(len(slides[8].findall(".//{*}chart")), 2)
+            for slide in slides[10:]:
+                self.assertTrue(
+                    slide.findall(".//{*}chart")
+                    or slide.findall(".//{*}tbl")
+                    or slide.findall(".//{*}custGeom")
+                )
+            notes = [
+                ET.fromstring(z.read(name))
+                for name in z.namelist()
+                if name.startswith("ppt/notesSlides/notesSlide") and name.endswith(".xml")
+            ]
+            self.assertEqual(len(notes), len(slides))
+            for note in notes:
+                text = "".join(node.text or "" for node in note.findall(".//{*}t"))
+                self.assertGreater(len(text), 80)
 
 
     def test_results(self):
