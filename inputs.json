@@ -1,0 +1,18 @@
+{
+  "project": "C1",
+  "repos": [
+    {
+      "name": "f1tenth_gym",
+      "url": "https://github.com/f1tenth/f1tenth_gym.git",
+      "commit": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+      "required": false
+    },
+    {
+      "name": "MPCC",
+      "url": "https://github.com/alexliniger/MPCC.git",
+      "commit": "bd331621ba47ae3326711922a863bdb1cdf2d2ea",
+      "required": true
+    }
+  ],
+  "files": []
+}
